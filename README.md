@@ -24,7 +24,8 @@ claude plugin install atlas-verve@atlas-verve-plugins
 Then start `claude` (or run `/reload-plugins`), run `/mcp`, choose **plugin:atlas-verve:atlas-verve** and **Authenticate**. Sign in with your usual Atlas Verve login and
 approve the permissions on the consent screen. Check that the account shown is yours before you approve.
 
-Try: *"Get my voiceprint from atlas-verve"*, then *"Create a draft about why human review matters for AI-written posts"*.
+Try: *"Get my voiceprint from atlas-verve"*, then *"Create a draft about why human review matters for AI-written posts"*,
+or *"Write a post about it yourself and save it to Atlas Verve"*.
 The plugin also adds the skill `/atlas-verve:draft-linkedin-post`, which guides Claude through the whole flow.
 
 ## What to expect
@@ -34,6 +35,16 @@ The plugin also adds the skill `/atlas-verve:draft-linkedin-post`, which guides 
 3. Ask for changes as often as you like. Each revision is a new version.
 4. When you are happy, Claude gives you a review link. Open it, sign in and approve it yourself. Until then the post stays a
    draft, and asking Claude to "just publish it" will be refused.
+
+### Free AI drafts, and writing in Claude
+
+Atlas Verve gives each account a number of free AI drafts a month (shown in Draft Studio and on
+<https://atlasverve.com/pricing>). When Atlas Verve writes the draft (`create_draft`, `regenerate_draft`), it counts.
+
+Claude can also write the post itself, in your voice, and save it to Atlas Verve with `save_draft`. That never uses your
+free AI drafts, so you can keep drafting this way at any time, and Claude switches to it on its own when your free drafts
+for the month are used up. Try: *"Write a post about my first customer workshop yourself and save it to Atlas Verve"*.
+Saved drafts show a **Written in Claude** tag and still need your approval.
 
 ## Update or remove
 

@@ -27,6 +27,10 @@ user does that themselves in Atlas Verve after signing in. Never say or imply th
 5. **Show the result.** Give the `title`, the full `text`, and a one-line summary of `claim_review` and `confidence_review`
    (a count of items to check). Point out any claim the user should verify before approving.
    Do not share a review link yet: it comes from `request_approval` once the user is happy.
+   **Writing it yourself instead.** If the user asks you to write the post, or `create_draft` is refused with
+   `allowance_used` (their free monthly AI drafts are used up), write it yourself in their voice from `get_voiceprint`,
+   show it, and once they are happy store it with `save_draft` (`topic`, the full `text`, a fresh `idempotency_key`).
+   It saves at once as a `DRAFT` and does not use their allowance. Then go to step 7.
 6. **Revise on request** with `regenerate_draft`. Pass the `draft_version` from your most recent `get_draft`; if the user
    edited the draft meanwhile you will get a `version_conflict`: read it again with `get_draft` and tell the user.
    Use a new `idempotency_key` for each new revision request.
@@ -47,6 +51,8 @@ Read the `message` in the error and tell the user in plain words:
 - Atlas Connect is unavailable or paused (`feature_disabled`) or switched off by an administrator (`revoked_by_admin`):
   tell them, and do not try to work around it.
 - `rate_limited`: wait for the time given, then retry once.
+- `allowance_used`: their free AI drafts for this month are used up. Offer to write the post yourself and save it with
+  `save_draft` (see step 4), or wait until the reset date in the message.
 - `needs authentication` or a 401: ask them to run `/mcp`, choose **atlas-verve** and authenticate.
 
 ## Rules
